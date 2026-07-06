@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#003b8f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="WuMa Rechner">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>DHC WuMa Rechenschieber 2026</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <link rel="apple-touch-icon" href="icon-180.png">
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <div class="topline">
+        <img src="icon-180.png" alt="DHC" class="app-icon">
+        <div>
+          <div class="mini">DHC WuMa</div>
+          <h1>Rechenschieber 2026</h1>
+        </div>
+        <button id="refreshBtn" class="round-btn" aria-label="Produkte aktualisieren">🔄</button>
+      </div>
+
+      <div class="sum-box">
+        <div class="sum-label">Gesamtsumme</div>
+        <div id="total" class="total">0,00 €</div>
+        <div id="status" class="status">Produkte werden geladen …</div>
+      </div>
+    </header>
+
+    <nav id="filters" class="filters"></nav>
+
+    <section id="cashView">
+      <section id="productArea" class="product-grid"></section>
+
+      <section class="quick-actions">
+        <button id="undoBtn" class="quick undo">
+          <span>↩</span>
+          <b>Rückgängig</b>
+        </button>
+        <button id="resetBtn" class="quick reset">
+          <span>🗑</span>
+          <b>Zurücksetzen</b>
+        </button>
+      </section>
+    </section>
+
+    <section id="cartView" class="cart-view" hidden>
+      <div class="cart-head">
+        <h2>Bon / Liste</h2>
+        <div id="cartCount" class="cart-count">0 Positionen</div>
+      </div>
+      <div id="cartList" class="cart-list"></div>
+    </section>
+
+    <footer class="bottom-nav">
+      <button id="cashTab" class="nav-btn active">
+        <span>▦</span>
+        Kasse
+      </button>
+      <button id="listTab" class="nav-btn">
+        <span>▤</span>
+        Bon
+      </button>
+    </footer>
+  </main>
+
+  <script>window.PRODUCT_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQa5cx9OGGFvcPzr5LWyBHQINLKACkRQgcpFI5YcswVOYaId1nXdaDITMnUfRh_lTxyn1Jo1RygrDnC/pub?output=csv";</script>
+  <script src="app.js"></script>
+</body>
+</html>
