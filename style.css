@@ -242,6 +242,24 @@ h1{
 }
 .cart-row:first-child{border-top:0}
 .cart-row strong{white-space:nowrap}
+.cart-row-actions{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.remove-item{
+  width:30px;
+  height:30px;
+  border:0;
+  border-radius:10px;
+  background:#fff1f2;
+  color:var(--red);
+  font-size:22px;
+  font-weight:1000;
+  line-height:1;
+  touch-action:manipulation;
+}
+.remove-item:active{transform:scale(.94)}
 .cart-total{
   font-size:17px;
   font-weight:1000;
@@ -285,3 +303,4 @@ h1{
   .total{font-size:42px}
   h1{font-size:18px}
 }
+
