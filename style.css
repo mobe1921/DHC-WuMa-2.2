@@ -128,60 +128,114 @@ h1{
   gap:7px;
 }
 .tile{
-  min-height:68px;
-  border:1px solid rgba(219,229,240,.95);
-  border-radius:16px;
+  min-height:74px;
+  border:1px solid var(--line);
+  border:1px solid color-mix(in srgb,var(--tile-color) 22%,var(--line));
+  border-radius:18px;
   background:white;
-  padding:7px;
+  background:linear-gradient(
+    145deg,
+    color-mix(in srgb,var(--tile-color) 13%,white) 0%,
+    white 62%
+  );
+  padding:8px;
   text-align:left;
-  box-shadow:0 2px 9px rgba(16,32,51,.07);
+  box-shadow:
+    0 5px 16px rgba(16,32,51,.09),
+    inset 0 1px 0 rgba(255,255,255,.9);
   position:relative;
   overflow:hidden;
+  isolation:isolate;
   display:grid;
-  grid-template-columns:28px 1fr;
-  gap:6px;
+  grid-template-columns:34px 1fr;
+  gap:8px;
   align-items:center;
   touch-action:manipulation;
+  transition:transform .14s ease,box-shadow .14s ease,border-color .14s ease;
 }
-.tile:active{transform:scale(.975)}
+.tile:hover{
+  border-color:var(--tile-color);
+  border-color:color-mix(in srgb,var(--tile-color) 42%,var(--line));
+  box-shadow:0 8px 20px rgba(16,32,51,.12);
+}
+.tile:active{
+  transform:translateY(1px) scale(.975);
+  box-shadow:0 3px 9px rgba(16,32,51,.1);
+}
+.tile:focus-visible{
+  outline:3px solid var(--tile-color);
+  outline:3px solid color-mix(in srgb,var(--tile-color) 42%,white);
+  outline-offset:2px;
+}
 .tile::before{
   content:"";
   position:absolute;
-  left:0;
-  top:0;
-  bottom:0;
-  width:5px;
+  left:3px;
+  top:12px;
+  bottom:12px;
+  width:4px;
+  border-radius:999px;
+  background:linear-gradient(
+    180deg,
+    color-mix(in srgb,var(--tile-color) 70%,white),
+    var(--tile-color,#93c5fd)
+  );
+  box-shadow:0 2px 7px color-mix(in srgb,var(--tile-color) 38%,transparent);
+}
+.tile::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  right:-22px;
+  bottom:-28px;
+  width:66px;
+  height:66px;
+  border-radius:50%;
   background:var(--tile-color,#93c5fd);
+  opacity:.1;
+  filter:blur(5px);
 }
 .tile .icon{
-  font-size:24px;
-  text-align:center;
+  width:34px;
+  height:34px;
+  border:1px solid var(--line);
+  border:1px solid color-mix(in srgb,var(--tile-color) 24%,white);
+  border-radius:11px;
+  background:var(--blue3);
+  background:color-mix(in srgb,var(--tile-color) 15%,white);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8);
+  font-size:22px;
+  display:grid;
+  place-items:center;
   line-height:1;
 }
 .tile .name{
   font-size:13px;
-  line-height:1.05;
+  line-height:1.1;
   font-weight:950;
-  margin-bottom:3px;
+  margin-bottom:4px;
 }
 .tile .price{
   font-size:12px;
   line-height:1;
   color:#344256;
+  color:color-mix(in srgb,var(--tile-color) 48%,#263548);
   font-weight:900;
 }
 .tile .count{
   position:absolute;
-  top:4px;
-  right:4px;
-  min-width:19px;
-  height:19px;
+  top:5px;
+  right:5px;
+  min-width:20px;
+  height:20px;
   padding:0 5px;
   border-radius:999px;
-  background:var(--blue);
+  background:linear-gradient(145deg,var(--blue2),var(--blue));
   color:white;
   font-size:11px;
   font-weight:1000;
+  border:2px solid white;
+  box-shadow:0 3px 8px rgba(0,59,143,.24);
   display:flex;
   align-items:center;
   justify-content:center;
@@ -242,6 +296,24 @@ h1{
 }
 .cart-row:first-child{border-top:0}
 .cart-row strong{white-space:nowrap}
+.cart-row-actions{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.remove-item{
+  width:30px;
+  height:30px;
+  border:0;
+  border-radius:10px;
+  background:#fff1f2;
+  color:var(--red);
+  font-size:22px;
+  font-weight:1000;
+  line-height:1;
+  touch-action:manipulation;
+}
+.remove-item:active{transform:scale(.94)}
 .cart-total{
   font-size:17px;
   font-weight:1000;
@@ -278,8 +350,8 @@ h1{
   .app{padding-left:7px;padding-right:7px}
   .hero{border-radius:20px}
   .product-grid{gap:6px}
-  .tile{min-height:64px;padding:6px;grid-template-columns:25px 1fr;border-radius:14px}
-  .tile .icon{font-size:22px}
+  .tile{min-height:68px;padding:6px;grid-template-columns:30px 1fr;border-radius:15px}
+  .tile .icon{width:30px;height:30px;border-radius:10px;font-size:20px}
   .tile .name{font-size:12.5px}
   .tile .price{font-size:11.5px}
   .total{font-size:42px}
