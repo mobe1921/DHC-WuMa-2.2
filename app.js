@@ -1,4 +1,5 @@
 const CSV_URL=window.PRODUCT_CSV_URL;
+const CART_STORAGE_KEY="dhc_entries_v2_2";
 let products=[],entries=[],activeFilter="Alle",activeView="cash";
 
 const fallbackProducts=[
@@ -35,6 +36,14 @@ function euro(v){return v.toLocaleString("de-DE",{style:"currency",currency:"EUR
 function esc(s){return String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]))}
 function norm(h){return String(h).trim().toLowerCase().replaceAll(" ","")}
 function parsePrice(v){return Number(String(v??"").replace("€","").replaceAll(".","").replace(",",".").trim())||0}
+function productKey(p){return [p.kategorie,p.produkt,p.preis,p.reihenfolge].join("|")}
+function saveEntries(){localStorage.setItem(CART_STORAGE_KEY,JSON.stringify(entries))}
+function loadEntries(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(CART_STORAGE_KEY)||"[]");
+  entries=Array.isArray(saved)?saved.filter(e=>e&&typeof e.produkt==="string"&&Number.isFinite(Number(e.preis))):[];
+ }catch(e){entries=[]}
+}
 
 function parseCSV(text){
  const rows=[];let row=[],cell="",quote=false;
@@ -127,17 +136,18 @@ function renderFilters(){
 
 function renderProducts(){
  const visible=activeFilter==="Alle"?products:products.filter(p=>p.kategorie===activeFilter);
- const counts={};entries.forEach(e=>counts[e.produkt]=(counts[e.produkt]||0)+1);
+ const counts={};entries.forEach(e=>{const key=productKey(e);counts[key]=(counts[key]||0)+1});
  el.productArea.innerHTML=visible.map(p=>{
-  const count=counts[p.produkt]||0;
-  return `<button class="tile" data-name="${esc(p.produkt)}" style="--tile-color:${colorFor(p)}">
+  const key=productKey(p);
+  const count=counts[key]||0;
+  return `<button class="tile" data-key="${esc(key)}" style="--tile-color:${colorFor(p)}">
    <div class="icon">${p.icon}</div>
    <div><div class="name">${esc(p.produkt)}</div><div class="price">${euro(p.preis)}</div></div>
    <div class="count" style="visibility:${count?"visible":"hidden"}">${count}</div>
   </button>`;
  }).join("");
  el.productArea.querySelectorAll(".tile").forEach(btn=>{
-  const p=visible.find(x=>x.produkt===btn.dataset.name);
+  const p=visible.find(x=>productKey(x)===btn.dataset.key);
   btn.onclick=()=>addEntry(p);
  });
 }
@@ -148,15 +158,16 @@ function renderCart(){
  el.cartCount.textContent=entries.length+" Positionen";
  const grouped={};
  entries.forEach(e=>{
-  const key=e.produkt+"|"+e.preis;
-  grouped[key]??={name:e.produkt,price:e.preis,count:0};
+  const key=productKey(e);
+  grouped[key]??={key,name:e.produkt,price:e.preis,count:0};
   grouped[key].count++;
  });
  const rows=Object.values(grouped);
  el.cartList.innerHTML=rows.length
-  ? rows.map(r=>`<div class="cart-row"><span>${r.count}× ${esc(r.name)}</span><strong>${euro(r.count*r.price)}</strong></div>`).join("")+
+  ? rows.map(r=>`<div class="cart-row"><span>${r.count}× ${esc(r.name)}</span><span class="cart-row-actions"><strong>${euro(r.count*r.price)}</strong><button class="remove-item" data-key="${esc(r.key)}" aria-label="Eine Position ${esc(r.name)} entfernen">−</button></span></div>`).join("")+
     `<div class="cart-row cart-total"><span>Gesamt</span><strong>${euro(total)}</strong></div>`
   : `<div class="cart-row"><span>Noch keine Positionen</span><strong>${euro(0)}</strong></div>`;
+ el.cartList.querySelectorAll(".remove-item").forEach(btn=>{btn.onclick=()=>removeEntry(btn.dataset.key)});
 }
 
 function render(){
@@ -164,13 +175,24 @@ function render(){
  renderProducts();
  renderCart();
  setView(activeView);
- if(activeView==="cash")el.status.textContent=entries.length+" Positionen";
 }
 
 function addEntry(p){
  if(!p)return;
- entries.push({...p});
+ entries.push({...p,_key:productKey(p)});
+ saveEntries();
  if(navigator.vibrate)navigator.vibrate(15);
+ render();
+}
+
+function removeEntry(key){
+ let index=-1;
+ for(let i=entries.length-1;i>=0;i--){
+  if(productKey(entries[i])===key){index=i;break}
+ }
+ if(index<0)return;
+ entries.splice(index,1);
+ saveEntries();
  render();
 }
 
@@ -184,12 +206,13 @@ function setView(view){
 }
 
 el.refreshBtn.onclick=()=>loadProducts(true);
-el.undoBtn.onclick=()=>{entries.pop();render()};
-el.resetBtn.onclick=()=>{if(entries.length&&confirm("Aktuelle Rechnung wirklich zurücksetzen?")){entries=[];render()}};
+el.undoBtn.onclick=()=>{if(entries.length){entries.pop();saveEntries();render()}};
+el.resetBtn.onclick=()=>{if(entries.length&&confirm("Aktuelle Rechnung wirklich zurücksetzen?")){entries=[];saveEntries();render()}};
 el.cashTab.onclick=()=>setView("cash");
 el.listTab.onclick=()=>setView("list");
 
 if("serviceWorker"in navigator){
  window.addEventListener("load",()=>navigator.serviceWorker.register("service-worker.js"));
 }
+loadEntries();
 loadProducts();
