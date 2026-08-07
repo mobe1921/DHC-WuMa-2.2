@@ -1,7 +1,7 @@
-const CACHE_NAME="dhc-wuma-rechenschieber-v2-2-1";
+const CACHE_NAME="dhc-wuma-rechenschieber-v2-2-2";
 const CORE_ASSETS=[
  "./","./index.html",
- "./style.css?v=2.2.1","./app.js?v=2.2.1","./manifest.json?v=2.2.1"
+ "./style.css?v=2.2.2","./app.js?v=2.2.2","./manifest.json?v=2.2.2"
 ];
 const OPTIONAL_ASSETS=[
  "./icon-72.png","./icon-96.png","./icon-128.png","./icon-144.png","./icon-152.png",
