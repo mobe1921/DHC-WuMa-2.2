@@ -217,13 +217,13 @@ h1{
   font-size:13px;
   line-height:1.1;
   font-weight:950;
+  color:#17191c;
   margin-bottom:4px;
 }
 .tile .price{
   font-size:12px;
   line-height:1;
-  color:#344256;
-  color:color-mix(in srgb,var(--tile-color) 48%,#263548);
+  color:#4b535d;
   font-weight:900;
 }
 .tile .count{
